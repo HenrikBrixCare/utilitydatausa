@@ -13,6 +13,7 @@ import "./context-expansion.css";
 import "./resource-footer-polish.css";
 import "./accessibility.css";
 import "./evidence.css";
+import "./mobile-first.css";
 import WebMCPTools from "./components/WebMCPTools";
 import NetworkPageViewTracker from "./components/NetworkPageViewTracker";
 

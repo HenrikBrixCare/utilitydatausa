@@ -2,7 +2,7 @@
 
 **One address. Public evidence with its limits intact.**
 
-UtilityDataUSA is BrixCare’s U.S. address research application. It combines public agency APIs, original-source links, optional AI interpretation and read-only agent tools. The existing production application is hosted at https://utilitydatausa.vercel.app. The intended custom domain is `utilitydatausa.com`; its hosting/DNS connection is a separate deployment task.
+UtilityDataUSA is BrixCare’s U.S. address research application. It combines public agency APIs, original-source links, optional AI interpretation and read-only agent tools. The production application uses https://utilitydatausa.com, with https://utilitydatausa.vercel.app as its Vercel hostname.
 
 ## Implemented capabilities
 
