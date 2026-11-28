@@ -3,6 +3,8 @@ import Link from "next/link";
 import { SiteFooter, SiteHeader } from "../components/SiteChrome";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/data-coverage" },
+  openGraph: { url: "/data-coverage", type: "website", siteName: "UtilityDataUSA" },
   title: "UtilityDataUSA Data Coverage",
   description: "See which UtilityDataUSA data families are live nationwide, available as public context, state-aware, or expanding locally."
 };
