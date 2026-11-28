@@ -47,7 +47,7 @@ export function SiteHeader({ active = "" }: { active?: string }) {
           </Link>
           <nav className="portal-nav" aria-label="Main navigation">
             {mainLinks.map((item) => (
-              <Link className={active === item.href ? "active" : ""} href={item.href} key={item.href}>
+              <Link className={active === item.href ? "active" : ""} aria-current={active === item.href ? "page" : undefined} href={item.href} key={item.href}>
                 <span className="nav-icon"><NavIcon type={item.icon} /></span>{item.label}
               </Link>
             ))}

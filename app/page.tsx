@@ -55,6 +55,17 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="product-section soft">
+        <div className="portal-container">
+          <div className="product-section-head"><span className="product-page-eyebrow">Who it helps</span><h2>Public evidence for property research and software workflows.</h2><p>Start with a matched address, review source limitations and follow the original evidence before making decisions.</p></div>
+          <div className="shortcut-grid">
+            <article className="shortcut-card"><h3>Property professionals</h3><p>Screen flood, environmental and ground context before commissioning specialist due diligence.</p><Link href="/data-coverage">Explore available evidence</Link></article>
+            <article className="shortcut-card"><h3>Contractors and advisors</h3><p>Review public geographic context and find the appropriate official follow-up resources. Not a substitute for field verification.</p><Link href="/resources">Find official resources</Link></article>
+            <article className="shortcut-card"><h3>Software and AI developers</h3><p>Explore read-only API and MCP tools with source-level evidence and explicit limitations.</p><Link href="/developers">Read developer documentation</Link></article>
+          </div>
+        </div>
+      </section>
+
       <section className="product-section navy">
         <div className="portal-container">
           <div className="product-section-head">
