@@ -359,13 +359,31 @@ export async function getEnvironmentalContext(latitude: number, longitude: numbe
       limitation: "EPA FRS identifies regulated or program-linked facilities near the point. Presence or absence of a facility is not a complete environmental due-diligence or contamination determination."
     };
   } catch {
-    return {
-      status: "error",
-      radiusMiles,
-      facilities: [],
-      sourceUrl,
-      limitation: "EPA FRS could not be reached for this lookup. No environmental conclusion should be drawn from an unavailable source."
-    };
+    // Official EPA FRS GIS mirror: independent fallback, not a clearance finding.
+    const gisUrl = "https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/FRS_INTERESTS/FeatureServer/0";
+    try {
+      const endpoint = new URL(gisUrl + "/query");
+      const params = { f: "json", where: "1=1", geometry: latitude === 0 ? String(longitude) + ",0" : String(longitude) + "," + String(latitude), geometryType: "esriGeometryPoint", inSR: "4326", spatialRel: "esriSpatialRelIntersects", distance: String(radiusMiles), units: "esriSRUnit_StatuteMile", outFields: "REGISTRY_ID,PRIMARY_NAME,LOCATION_ADDRESS,CITY_NAME,STATE_CODE,POSTAL_CODE,LATITUDE83,LONGITUDE83", returnGeometry: "false", resultRecordCount: "100" };
+      for (const [key, val] of Object.entries(params)) endpoint.searchParams.set(key, val);
+      const response = await fetchWithTimeout(endpoint, { headers: { Accept: "application/json" }, cache: "no-store" }, 10000);
+      if (!response.ok) throw new Error("epa_gis_http");
+      const data = await response.json() as { error?: unknown; features?: Array<{attributes?: Record<string, unknown>}>; exceededTransferLimit?: boolean };
+      if (data.error || !Array.isArray(data.features)) throw new Error("epa_gis_schema");
+      const seen = new Set<string>();
+      const facilities = data.features.flatMap(feature => {
+        const a = feature.attributes;
+        if (!a) return [];
+        const name = stringField(a, "PRIMARY_NAME");
+        const registryId = stringField(a, "REGISTRY_ID");
+        if (!name || !registryId || seen.has(registryId)) return [];
+        seen.add(registryId);
+        return [{ registryId, name, address: stringField(a,"LOCATION_ADDRESS"), city: stringField(a,"CITY_NAME"), state: stringField(a,"STATE_CODE"), zip: stringField(a,"POSTAL_CODE"), latitude: asNumber(a.LATITUDE83), longitude: asNumber(a.LONGITUDE83) }];
+      }).slice(0,10);
+      if (!facilities.length && (data.features.length || data.exceededTransferLimit)) throw new Error("epa_gis_incomplete");
+      return { status: facilities.length ? "ok" : "no_data", radiusMiles, facilities, sourceUrl: gisUrl, limitation: "Fallback EPA FRS interests GIS layer covers program-linked facilities, not every FRS record. Up to ten distinct facilities shown; results may be truncated. No contamination or clearance determination can be made." };
+    } catch {
+      return { status: "error", radiusMiles, facilities: [], sourceUrl, limitation: "Both EPA FRS and its GIS fallback failed. No environmental conclusion should be drawn." };
+    }
   }
 }
 
