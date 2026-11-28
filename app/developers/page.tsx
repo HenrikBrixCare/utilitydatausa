@@ -3,6 +3,8 @@ import Link from "next/link";
 import { SiteFooter, SiteHeader } from "../components/SiteChrome";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/developers" },
+  openGraph: { url: "/developers", type: "website", siteName: "UtilityDataUSA" },
   title: "UtilityDataUSA API & Developers",
   description: "Developer overview for UtilityDataUSA address profiles, source boundaries and WebMCP tools."
 };
